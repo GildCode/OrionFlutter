@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "731279890904",
+    "project_id": "orion-d1f70",
+    "storage_bucket": "orion-d1f70.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:731279890904:android:8f47dd5325d62f2b6e7aad",
+        "android_client_info": {
+          "package_name": "com.example.orionflutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "731279890904-paiggu2e4k3i82cev8u83vpf9gkhroue.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.orionflutter",
+            "certificate_hash": "73149dd27ab36dd4f0fd27a04c6770964d4f0994"
+          }
+        },
+        {
+          "client_id": "731279890904-c6q1mhbcf84s7s3p6ter49g90vsurser.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoZ1rKoHehaLSJUaZm6uOCyFRMS_svdls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "731279890904-c6q1mhbcf84s7s3p6ter49g90vsurser.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "731279890904-b39qal58rk4r6q1pqknbmfs5hn71nfl2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.orionflutter"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
