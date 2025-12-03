@@ -16,8 +16,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _signIn(BuildContext context) async {
     setState(() => _isLoading = true);
     try {
-      UserCredential? userCredential =
-          await AuthService.signInWithGoogle();
+      final userCredential = await AuthService.signInWithGoogle();
       if (userCredential != null && mounted) {
         Navigator.pushReplacement(
           context,
@@ -52,32 +51,24 @@ class _LoginScreenState extends State<LoginScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Colors.black,
-                Colors.grey.shade900,
-                Colors.black,
-              ],
+              colors: [Colors.black, Colors.grey.shade900, Colors.black],
             ),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Logo y título
+              // Logo + título
               Container(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    // Icono de la app
                     Container(
                       width: 120,
                       height: 120,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
-                          colors: [
-                            const Color(0xFFffc40c),
-                            const Color(0xFFffc40c).withOpacity(0.7),
-                          ],
+                          colors: [const Color(0xFFffc40c), const Color(0xFFffc40c).withOpacity(0.7)],
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -87,47 +78,24 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.location_on,
-                        size: 60,
-                        color: Colors.black,
-                      ),
+                      child: const Icon(Icons.location_on, size: 60, color: Colors.black),
                     ),
                     const SizedBox(height: 30),
-
-                    const Text(
-                      'Bienvenido a',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
+                    const Text('Bienvenido a', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w300)),
                     const SizedBox(height: 10),
-
                     ShaderMask(
                       shaderCallback: (bounds) => const LinearGradient(
                         colors: [Color(0xFFffc40c), Color(0xFFffd700)],
                       ).createShader(bounds),
                       child: const Text(
                         'ORION',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 48,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 4,
-                        ),
+                        style: TextStyle(color: Colors.white, fontSize: 48, fontWeight: FontWeight.bold, letterSpacing: 4),
                       ),
                     ),
                     const SizedBox(height: 10),
-
                     Text(
                       'Tu agente inteligente con geolocalización',
-                      style: TextStyle(
-                        color: Colors.grey.shade400,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w300,
-                      ),
+                      style: TextStyle(color: Colors.grey.shade400, fontSize: 16, fontWeight: FontWeight.w300),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -136,16 +104,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 60),
 
-              // Botón de login
+              // Botón Google
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 40),
                 child: Container(
                   width: double.infinity,
                   height: 56,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFffc40c), Color(0xFFffd700)],
-                    ),
+                    gradient: const LinearGradient(colors: [Color(0xFFffc40c), Color(0xFFffd700)]),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: [
                       BoxShadow(
@@ -162,26 +128,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: _isLoading ? null : () => _signIn(context),
                       child: Center(
                         child: _isLoading
-                            ? const CircularProgressIndicator(
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.black),
-                              )
+                            ? const CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.black))
                             : Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    'assets/google_logo.png',
-                                    width: 24,
-                                    height: 24,
-                                  ),
-                                  const SizedBox(width: 12),
-                                  const Text(
+                                children: const [
+                                  // Si quieres usar un PNG: ponlo en assets/google.png y declara en pubspec.yaml
+                                  // Image.asset('assets/google.png', width: 24, height: 24),
+                                  Icon(Icons.login, color: Colors.black),
+                                  SizedBox(width: 12),
+                                  Text(
                                     'Continuar con Google',
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                    style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.w600),
                                   ),
                                 ],
                               ),
@@ -192,13 +149,9 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
 
               const SizedBox(height: 40),
-
               Text(
                 'Administra tus tareas y ubicaciones\nde forma inteligente',
-                style: TextStyle(
-                  color: Colors.grey.shade500,
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.grey.shade500, fontSize: 14),
                 textAlign: TextAlign.center,
               ),
             ],

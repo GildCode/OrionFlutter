@@ -1,36 +1,70 @@
+// lib/note.dart
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Note {
   final String id;
   final String title;
   final DateTime createdAt;
-  final Map<String, dynamic>? location;
+  final bool active;
+  final List<String> categories;
+  final List<String>? tags;
+  final bool completed;
+  final DateTime? completedAt;
 
   Note({
     required this.id,
     required this.title,
     required this.createdAt,
-    this.location,
+    required this.active,
+    required this.categories,
+    this.tags,
+    this.completed = false,
+    this.completedAt,
   });
 
-  /// 🔄 Convierte un documento de Firestore en un objeto Note
-  factory Note.fromMap(String id, Map<String, dynamic> data) {
+  factory Note.fromMap(String id, Map<String, dynamic> m) {
+    final ts = m['createdAt'];
+    final DateTime created =
+        ts is Timestamp ? ts.toDate() : (ts is DateTime ? ts : DateTime.now());
+
+    final rawTags = m['tags'];
+    List<String>? parsedTags;
+    if (rawTags is List) {
+      parsedTags = rawTags.map((e) => e.toString()).toList();
+    } else if (rawTags is String && rawTags.trim().isNotEmpty) {
+      parsedTags = [rawTags.trim()];
+    }
+
+    final completedTs = m['completedAt'];
+    DateTime? completedAt;
+    if (completedTs is Timestamp) {
+      completedAt = completedTs.toDate();
+    } else if (completedTs is DateTime) {
+      completedAt = completedTs;
+    }
+
     return Note(
       id: id,
-      title: data['title'] ?? '',
-      createdAt: (data['createdAt'] is Timestamp)
-          ? (data['createdAt'] as Timestamp).toDate()
-          : DateTime.now(),
-      location: data['location'] as Map<String, dynamic>?,
+      title: (m['title'] ?? '') as String,
+      createdAt: created,
+      active: (m['active'] ?? true) as bool,
+      categories:
+          (m['categories'] as List?)?.map((e) => e.toString()).toList() ?? const [],
+      tags: parsedTags,
+      completed: (m['completed'] ?? false) as bool,
+      completedAt: completedAt,
     );
   }
 
-  /// 🔄 Convierte un Note a un mapa para guardarlo en Firestore
   Map<String, dynamic> toMap() {
     return {
       'title': title,
       'createdAt': createdAt,
-      'location': location,
+      'active': active,
+      'categories': categories,
+      'completed': completed,
+      'completedAt': completedAt,
+      if (tags != null) 'tags': tags,
     };
   }
 }

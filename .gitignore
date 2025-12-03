@@ -1,9 +1,12 @@
 # Miscellaneous
 *.class
 *.log
+*.log.*
 *.pyc
 *.swp
 .DS_Store
+.Trashes
+.Spotlight-V100
 .atom/
 .build/
 .buildlog/
@@ -11,6 +14,7 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+.fvm/
 
 # IntelliJ related
 *.iml
@@ -18,20 +22,25 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
-/coverage/
+build/
+coverage/
+coverage/lcov.info
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.gr.dart
+*.config.dart
 
 # Symbolication related
 app.*.symbols
@@ -39,7 +48,30 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android Studio/Gradle
 /android/app/debug
 /android/app/profile
 /android/app/release
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+android/key.properties
+android/local.properties
+android/app/google-services.json
+
+# iOS/Xcode
+ios/Flutter/AppFrameworkInfo.plist
+ios/Runner.xcworkspace/contents.xcworkspacedata
+ios/Runner.xcodeproj/project.xcworkspace/
+ios/Runner.xcodeproj/xcuserdata/
+ios/Runner/GoogleService-Info.plist
+
+# Environment variables
+.env
+
+# Platform-specific builds
+web/build/
+linux/build/
+macos/build/
+windows/build/

@@ -1,68 +1,80 @@
+import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:flutter/foundation.dart'; // Para saber si es web o no
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
-  static final GoogleSignIn _googleSignIn = GoogleSignIn();
 
   static User? get currentUser => _auth.currentUser;
 
-  /// 🔑 Iniciar sesión con Google
+  /// Google Sign-In (v7) + Firebase
   static Future<UserCredential?> signInWithGoogle() async {
     try {
       if (kIsWeb) {
-        // 👉 En Web usamos popup
-        GoogleAuthProvider googleProvider = GoogleAuthProvider();
-        googleProvider.addScope('email');
-        googleProvider.addScope('profile');
-
-        final userCredential = await _auth.signInWithPopup(googleProvider);
-
-        await saveUserToFirestore(userCredential.user!);
-        return userCredential;
+        // En web forzamos siempre el selector de cuentas
+        final provider = GoogleAuthProvider()
+          ..addScope('email')
+          ..addScope('profile')
+          ..setCustomParameters(<String, String>{
+            'prompt': 'select_account',
+          });
+        final cred = await _auth.signInWithPopup(provider);
+        await _saveUser(cred.user!);
+        return cred;
       } else {
-        // 👉 En Android/iOS usamos google_sign_in
-        final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-        if (googleUser == null) return null;
+        final gsi = GoogleSignIn.instance;
 
-        final GoogleSignInAuthentication googleAuth =
-            await googleUser.authentication;
+        try {
+          await gsi.signOut();
+        } catch (_) {}
+        try {
+          await gsi.disconnect();
+        } catch (_) {}
 
-        final credential = GoogleAuthProvider.credential(
-          accessToken: googleAuth.accessToken,
-          idToken: googleAuth.idToken,
-        );
+        // En v7 siempre usamos authenticate()
+        final account = await gsi.authenticate();
+        if (account == null) {
+          throw Exception('Inicio cancelado por el usuario');
+        }
 
-        final userCredential = await _auth.signInWithCredential(credential);
-        await saveUserToFirestore(userCredential.user!);
-        return userCredential;
+        final tokens = await account.authentication;
+        final idToken = tokens.idToken;
+        if (idToken == null || idToken.isEmpty) {
+          throw Exception('Google devolvió idToken nulo');
+        }
+
+        final credential = GoogleAuthProvider.credential(idToken: idToken);
+        final userCred = await _auth.signInWithCredential(credential);
+        await _saveUser(userCred.user!);
+        return userCred;
       }
     } catch (e) {
-      print("❌ Error en Google Sign-In: $e");
+      debugPrint('Error en Google Sign-In: $e');
       rethrow;
     }
   }
 
-  /// 🚪 Cerrar sesión
   static Future<void> signOut() async {
-    if (!kIsWeb) {
-      await _googleSignIn.signOut();
-    }
+    // Firebase
     await _auth.signOut();
+
+
+    try {
+      final gsi = GoogleSignIn.instance;
+      await gsi.signOut();
+      await gsi.disconnect();
+    } catch (_) {}
   }
 
-  /// 💾 Guardar usuario en Firestore
-  static Future<void> saveUserToFirestore(User user) async {
-    final userRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
-
-    await userRef.set({
+  static Future<void> _saveUser(User user) async {
+    final ref = FirebaseFirestore.instance.collection('users').doc(user.uid);
+    await ref.set({
       'uid': user.uid,
       'email': user.email,
       'name': user.displayName,
       'photoUrl': user.photoURL,
-      'createdAt': FieldValue.serverTimestamp(),
+      'updatedAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
   }
 }
